@@ -1,0 +1,66 @@
+openapi: 3.0.1
+info:
+  title: News API
+  description: API ficticia para consultar noticias de ciencia y tecnología.
+  version: 1.0.0
+servers:
+  - url: https://api.fakenews.com/v1
+    description: Servidor de prueba
+
+paths:
+  /news:
+    get:
+      summary: Obtener lista de noticias
+      description: Devuelve un listado general de noticias recientes.
+      responses:
+        '200':
+          description: Lista de noticias obtenida con éxito
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NewsItem'
+
+  /news/{id}:
+    get:
+      summary: Obtener noticia por ID
+      description: Devuelve el detalle de una noticia específica.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID único de la noticia
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Detalle de la noticia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsItem'
+        '404':
+          description: Noticia no encontrada
+
+components:
+  schemas:
+    NewsItem:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "123"
+        title:
+          type: string
+          example: "El cerebro revela su secreto: así combina lo que vemos y oímos"
+        category:
+          type: string
+          example: "Ciencia"
+        publishedAt:
+          type: string
+          format: date-time
+          example: "2025-08-26T15:30:00Z"
+        content:
+          type: string
+          example: "Cuando vemos y escuchamos algo al mismo tiempo, solemos reaccionar mejor..."
